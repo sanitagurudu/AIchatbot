@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Single Page Website with AI Chatbot</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: #020617;
+      padding: 16px 24px;
+      /* display: flex; */
+      /* justify-content: space-between; */
+      align-items: center;
+      position: sticky;
+      top: 0;
+    }
+    .flex{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .flex-inside{
+        display: flex;
+    }
+    .text{
+        margin-right: 5px
+    }
+    header a {
+      color: #cbd5f5;
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 14px;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 60px 24px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+
+    .hero span {
+      color: #60a5fa;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #1e293b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+      font-size: 14px;
+    }
+
+    /* ---------- CHATBOT ---------- */
+    .chat-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .chat-box {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 320px;
+      background: #020617;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 12px;
+      background: #020617;
+      font-weight: bold;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .chat-messages {
+      padding: 12px;
+      height: 260px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+
+    .msg {
+      margin-bottom: 10px;
+      max-width: 80%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      line-height: 1.4;
+    }
+
+    .user {
+      background: #2563eb;
+      color: white;
+      margin-left: auto;
+    }
+
+    .bot {
+      background: #1e293b;
+      color: #e5e7eb;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #1e293b;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: #0f172a;
+      color: white;
+    }
+    
+header
+    .chat-input button {
+      padding: 10px 14px;
+      background: #2563eb;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+    <div class="flex">
+<div><strong>Sanita Portfolio</strong></div>
+  
+  <div class="flex-inside">
+    <p class="text">Home</p>
+    <p class="text">About</p>
+    <p class="text">Contact</p> 
+  </div>
+    </div>
+</header>
+
+<section id="home" class="hero">
+  <h1>Single Page Website <span>+ AI Chatbot</span></h1>
+  <p>This is a simple HTML, CSS, and JavaScript website with a chatbot component.</p>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>
+    I am a software engineer focusing on frontend development. This project
+    demonstrates a single-page layout and an AI-style chatbot without using any
+    external libraries.
+  </p>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <div class="features">
+    <div class="card">Single HTML File</div>
+    <div class="card">Chatbot UI</div>
+    <div class="card">No Install Required</div>
+    <div class="card">Safe for Company Laptop</div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: sanita@example.com</p>
+  <p>Location: Mumbai, India</p>
+</section>
+
+<footer>
+  © 2026 Sanita. HTML + CSS + JavaScript.
+</footer>
+
+<!-- CHATBOT -->
+<button class="chat-btn" onclick="toggleChat()">💬</button>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">AI Chatbot</div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">Hi! I’m your AI assistant. Ask me about this website.</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type a message..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  function toggleChat() {
+    const box = document.getElementById("chatBox");
+    box.style.display = box.style.display === "flex" ? "none" : "flex";
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user");
+    input.value = "";
+
+    setTimeout(() => {
+      addMessage(botReply(message), "bot");
+    }, 700);
+  }
+
+  function addMessage(text, type) {
+    const chat = document.getElementById("chatMessages");
+    const msg = document.createElement("div");
+    msg.className = "msg " + type;
+    msg.innerText = text;
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function botReply(text) {
+    text = text.toLowerCase();
+
+    if (text.includes("website")) {
+      return "This is a single-page website built with HTML, CSS, and JavaScript.";
+    }
+    if (text.includes("features")) {
+      return "It includes a landing page, sections, and a chatbot UI.";
+    }
+    if (text.includes("contact")) {
+      return "You can reach out via email or LinkedIn.";
+    }
+    if (text.includes("hi") || text.includes("hello")) {
+      return "Hello! How can I help you today?";
+    }
+
+    return "I’m a demo AI chatbot. Please ask about the website or features.";
+  }
+</script>
+
+</body>
+</html>
